@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="">
+    <meta name="keywords" content="app, landing, corporate, Creative, Html Template, Template">
+    <meta name="author" content="web-themes">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- title -->
+    <title>Counter with HTML CSS!</title>
+
+    <!-- favicon -->
+    <!-- <link href="img/favicon.png" type="image/png" rel="icon"> -->
+
+    <!-- all css here -->
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+  
+
+    <div class="counter_wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="counter_big_item">
+                        <div class="d_flex">
+                            <h2 class="counter">25</h2>
+                            <h3>Years Of Experience</h3>
+                        </div>
+                        <p>Business consulting consultants provide expert advice and guida the a businesses to help theme their performance efficiency</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row row_two">
+                        <div class="col-lg-6 custom_mt">
+                            <div class="counter_mini_item">
+                                <h3><span class="counter">20</span>k+</h3>
+                                <p>Our Project Complete</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 custom_mt">
+                            <div class="counter_mini_item">
+                                <h3><span class="counter">10</span>k+</h3>
+                                <p>Our Natural Products</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mt_30">
+                            <div class="counter_mini_item">
+                                <h3><span class="counter">200</span>+</h3>
+                                <p>Clients Reviews</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mt_30">
+                            <div class="counter_mini_item">
+                                <h3><span class="counter">1000</span>+</h3>
+                                <p>Our Satisfaction Cliented</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="js/inview.js"></script>
+    <script src="js/counterup.js"></script>
+    <script>
+        
+        //11. counter area start
+        $('.counter_wrapper').on('inview', function(event, visible) {
+        if (visible) {
+            $(this).find('.counter').each(function () {
+                var $this = $(this);
+                $({ Counter: 0 }).animate({ Counter: $this.text() }, {
+                    duration: 4000,
+                    easing: 'swing',
+                    step: function () {
+                        $this.text(Math.ceil(this.Counter));
+                    }
+                });
+            });
+            $(this).unbind('inview');
+        }
+        });
+
+    </script>
+</body>
+</html>
